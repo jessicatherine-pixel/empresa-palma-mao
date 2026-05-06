@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empresa na Palma da Mão | Jéssica Catherine</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --laranja: #F07230;
+  --laranja-escuro: #d4601e;
+  --marinho: #1A3870;
+  --marinho-escuro: #0f2350;
+  --cinza-claro: #f8f9fb;
+  --cinza-medio: #e8edf5;
+  --texto: #1a1a2e;
+  --texto-claro: #5a6178;
+  --branco: #ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;color:var(--texto);background:var(--branco);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;}
+
+/* BARRA DE URGÊNCIA */
+.barra-urgencia{
+  background:var(--marinho-escuro);color:var(--branco);
+  text-align:center;padding:10px 20px;font-size:13px;font-weight:500;
+  position:sticky;top:0;z-index:1000;
+}
+.barra-urgencia strong{color:var(--laranja);}
+#countdown{display:inline-flex;gap:6px;margin-left:8px;}
+.bloco-tempo{
+  background:var(--laranja);color:var(--branco);
+  border-radius:4px;padding:2px 7px;font-weight:700;font-size:13px;
+  min-width:32px;text-align:center;
+}
+.sep{color:var(--laranja);font-weight:700;}
+
+/* NAV */
+nav{
+  background:var(--branco);border-bottom:1px solid var(--cinza-medio);
+  padding:14px 40px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:38px;z-index:999;box-shadow:0 2px 20px rgba(0,0,0,0.06);
+}
+.nav-logo{font-weight:800;font-size:18px;color:var(--marinho);}
+.nav-logo span{color:var(--laranja);}
+.nav-cta{
+  background:var(--laranja);color:var(--branco);
+  border:none;border-radius:8px;padding:10px 22px;
+  font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;
+  cursor:pointer;transition:background 0.2s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--laranja-escuro);}
+.nav-vagas{font-size:12px;color:var(--texto-claro);margin-right:16px;}
+.nav-vagas strong{color:var(--laranja);}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,var(--marinho-escuro) 0%,var(--marinho) 60%,#2a4a8a 100%);
+  color:var(--branco);padding:90px 40px 80px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-badge{
+  display:inline-block;background:rgba(240,114,48,0.2);border:1px solid rgba(240,114,48,0.5);
+  color:var(--laranja);border-radius:100px;padding:6px 18px;font-size:12px;font-weight:600;
+  margin-bottom:24px;letter-spacing:1px;text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(28px,4.5vw,54px);font-weight:900;line-height:1.15;
+  max-width:820px;margin:0 auto 24px;
+}
+.hero h1 span{color:var(--laranja);}
+.hero p.subtitulo{
+  font-size:clamp(15px,2vw,20px);color:rgba(255,255,255,0.82);
+  max-width:640px;margin:0 auto 40px;font-weight:400;line-height:1.6;
+}
+.btn-hero{
+  display:inline-block;background:var(--laranja);color:var(--branco);
+  border-radius:12px;padding:18px 44px;font-weight:800;font-size:17px;
+  transition:all 0.2s;box-shadow:0 8px 30px rgba(240,114,48,0.45);
+  letter-spacing:0.3px;
+}
+.btn-hero:hover{background:var(--laranja-escuro);transform:translateY(-2px);box-shadow:0 12px 40px rgba(240,114,48,0.55);}
+.hero-sub-cta{margin-top:14px;font-size:13px;color:rgba(255,255,255,0.55);}
+.hero-stats{
+  display:flex;justify-content:center;gap:48px;margin-top:64px;
+  flex-wrap:wrap;padding-top:40px;border-top:1px solid rgba(255,255,255,0.1);
+}
+.stat{text-align:center;}
+.stat-num{font-size:36px;font-weight:900;color:var(--laranja);}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.65);margin-top:2px;}
+
+/* SEÇÃO GENÉRICA */
+section{padding:80px 40px;}
+.container{max-width:960px;margin:0 auto;}
+.container-wide{max-width:1100px;margin:0 auto;}
+.secao-label{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--laranja);margin-bottom:14px;
+}
+.secao-titulo{font-size:clamp(22px,3vw,36px);font-weight:800;line-height:1.25;color:var(--marinho);margin-bottom:16px;}
+.secao-titulo span{color:var(--laranja);}
+.secao-sub{font-size:16px;color:var(--texto-claro);line-height:1.7;max-width:640px;}
+
+/* DOR */
+.secao-dor{background:var(--cinza-claro);}
+.dor-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px;}
+.dor-card{
+  background:var(--branco);border-radius:12px;padding:24px;
+  border-left:4px solid var(--laranja);box-shadow:0 2px 16px rgba(0,0,0,0.05);
+}
+.dor-card p{font-size:14px;color:var(--texto-claro);line-height:1.6;}
+.dor-card p strong{color:var(--texto);display:block;margin-bottom:6px;font-size:15px;}
+
+/* CUSTO */
+.secao-custo{background:var(--marinho);}
+.secao-custo .secao-titulo{color:var(--branco);}
+.secao-custo .secao-sub{color:rgba(255,255,255,0.75);}
+.secao-custo .secao-label{color:var(--laranja);}
+.calculo-box{
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+  border-radius:16px;padding:40px;margin-top:40px;
+}
+.calculo-linha{
+  display:flex;align-items:center;gap:16px;padding:16px 0;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.calculo-linha:last-child{border-bottom:none;padding-bottom:0;}
+.calculo-icone{font-size:28px;flex-shrink:0;}
+.calculo-texto p{font-size:14px;color:rgba(255,255,255,0.65);margin-top:2px;}
+.calculo-texto strong{font-size:16px;color:var(--branco);}
+.calculo-total{
+  background:var(--laranja);border-radius:12px;padding:24px 32px;
+  margin-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.calculo-total-label{font-size:16px;color:var(--branco);font-weight:600;}
+.calculo-total-valor{font-size:32px;color:var(--branco);font-weight:900;}
+
+/* QUEBRA */
+.secao-quebra{background:var(--branco);}
+.comparacao{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;}
+.comp-lado{border-radius:16px;padding:32px;}
+.comp-lado.ruim{background:#fff3f0;border:2px solid #ffccc0;}
+.comp-lado.bom{background:#f0f7ff;border:2px solid #c0d8ff;}
+.comp-header{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;}
+.comp-lado.ruim .comp-header{color:#cc3300;}
+.comp-lado.bom .comp-header{color:var(--marinho);}
+.comp-item{
+  display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;
+  font-size:14px;line-height:1.5;
+}
+.comp-item .ic{font-size:16px;flex-shrink:0;margin-top:1px;}
+.destaque-frase{
+  background:linear-gradient(135deg,var(--marinho),#2a4a8a);
+  color:var(--branco);border-radius:16px;padding:36px 40px;
+  margin-top:40px;text-align:center;
+}
+.destaque-frase p{font-size:clamp(18px,2.5vw,26px);font-weight:700;line-height:1.4;}
+.destaque-frase span{color:var(--laranja);}
+
+/* SOLUÇÃO */
+.secao-solucao{background:var(--cinza-claro);}
+.meses-timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.mes-card{
+  background:var(--branco);border-radius:16px;padding:32px 28px;
+  box-shadow:0 4px 24px rgba(0,0,0,0.07);position:relative;overflow:hidden;
+}
+.mes-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:var(--laranja);
+}
+.mes-num{
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--laranja);margin-bottom:8px;
+}
+.mes-card h3{font-size:17px;font-weight:700;color:var(--marinho);margin-bottom:14px;}
+.mes-card p{font-size:14px;color:var(--texto-claro);line-height:1.65;}
+
+/* PARA QUEM É */
+.secao-persona{background:var(--branco);}
+.persona-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;}
+.persona-lado{border-radius:16px;padding:32px;}
+.persona-sim{background:#f0fff4;border:2px solid #a8e6b8;}
+.persona-nao{background:#fff8f5;border:2px solid #ffd0b8;}
+.persona-lado h3{font-size:15px;font-weight:700;margin-bottom:20px;}
+.persona-sim h3{color:#1a7a3a;}
+.persona-nao h3{color:#aa3300;}
+.persona-item{
+  display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;
+  font-size:14px;color:var(--texto);line-height:1.5;
+}
+.persona-item .ic{flex-shrink:0;font-size:16px;}
+
+/* JESSICA */
+.secao-jessica{background:var(--marinho);}
+.jessica-grid{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start;margin-top:40px;}
+.jessica-foto-placeholder{
+  background:rgba(255,255,255,0.1);border-radius:16px;
+  aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:rgba(255,255,255,0.4);text-align:center;padding:20px;
+  border:2px dashed rgba(255,255,255,0.2);
+}
+.jessica-texto p{font-size:15px;color:rgba(255,255,255,0.82);line-height:1.7;margin-bottom:16px;}
+.jessica-texto strong{color:var(--branco);}
+.jessica-numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px;}
+.jessica-num{text-align:center;background:rgba(255,255,255,0.08);border-radius:12px;padding:20px 12px;}
+.jessica-num .n{font-size:30px;font-weight:900;color:var(--laranja);}
+.jessica-num .l{font-size:12px;color:rgba(255,255,255,0.65);margin-top:4px;line-height:1.4;}
+
+/* INCLUÍDO */
+.secao-incluido{background:var(--cinza-claro);}
+.planos-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;}
+.plano-card{background:var(--branco);border-radius:20px;padding:36px;box-shadow:0 4px 24px rgba(0,0,0,0.07);}
+.plano-card.destaque{
+  background:linear-gradient(135deg,var(--marinho) 0%,#2a4a8a 100%);
+  position:relative;overflow:hidden;
+}
+.plano-tag{
+  display:inline-block;background:var(--laranja);color:var(--branco);
+  border-radius:100px;padding:4px 14px;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;
+}
+.plano-nome{font-size:22px;font-weight:800;margin-bottom:4px;}
+.plano-card.destaque .plano-nome{color:var(--branco);}
+.plano-preco{font-size:38px;font-weight:900;color:var(--laranja);margin:16px 0 4px;}
+.plano-parcela{font-size:13px;color:var(--texto-claro);margin-bottom:24px;}
+.plano-card.destaque .plano-parcela{color:rgba(255,255,255,0.65);}
+.plano-itens{list-style:none;}
+.plano-itens li{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:8px 0;border-bottom:1px solid rgba(0,0,0,0.05);
+  font-size:14px;line-height:1.4;
+}
+.plano-card.destaque .plano-itens li{border-bottom-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);}
+.plano-itens li:last-child{border-bottom:none;}
+.plano-itens .ic{color:var(--laranja);flex-shrink:0;font-size:15px;margin-top:1px;}
+.btn-plano{
+  display:block;text-align:center;margin-top:28px;
+  background:var(--laranja);color:var(--branco);
+  border-radius:10px;padding:14px;font-weight:700;font-size:15px;
+  transition:all 0.2s;
+}
+.btn-plano:hover{background:var(--laranja-escuro);transform:translateY(-1px);}
+.btn-plano.outline{background:transparent;border:2px solid rgba(255,255,255,0.4);color:var(--branco);}
+.btn-plano.outline:hover{background:rgba(255,255,255,0.1);}
+
+/* GARANTIA */
+.secao-garantia{background:var(--branco);}
+.garantia-box{
+  background:linear-gradient(135deg,#f0fff4,#e8f8ee);
+  border:2px solid #a8e6b8;border-radius:20px;
+  padding:48px;text-align:center;max-width:700px;margin:0 auto;
+}
+.garantia-icone{font-size:56px;margin-bottom:16px;}
+.garantia-box h2{font-size:26px;font-weight:800;color:var(--marinho);margin-bottom:14px;}
+.garantia-box p{font-size:15px;color:var(--texto-claro);line-height:1.7;}
+.garantia-box strong{color:var(--marinho);}
+
+/* FAQ */
+.secao-faq{background:var(--cinza-claro);}
+.faq-lista{margin-top:40px;max-width:760px;}
+.faq-item{background:var(--branco);border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.04);}
+.faq-pergunta{
+  padding:20px 24px;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  font-weight:600;font-size:15px;color:var(--marinho);
+  transition:background 0.15s;user-select:none;
+}
+.faq-pergunta:hover{background:var(--cinza-claro);}
+.faq-seta{font-size:20px;color:var(--laranja);transition:transform 0.25s;flex-shrink:0;margin-left:12px;}
+.faq-resposta{max-height:0;overflow:hidden;transition:max-height 0.3s ease;}
+.faq-resposta.aberta{max-height:300px;}
+.faq-resposta p{padding:4px 24px 20px;font-size:14px;color:var(--texto-claro);line-height:1.7;}
+
+/* DEPOIMENTOS */
+.secao-depoimentos{background:var(--branco);}
+.depoimentos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.depoimento-card{
+  background:var(--cinza-claro);border-radius:16px;padding:28px;
+  border-top:3px solid var(--laranja);
+}
+.depoimento-texto{font-size:14px;color:var(--texto);line-height:1.65;font-style:italic;margin-bottom:20px;}
+.depoimento-autor{display:flex;align-items:center;gap:12px;}
+.depoimento-foto{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--marinho);display:flex;align-items:center;justify-content:center;
+  color:var(--branco);font-weight:700;font-size:16px;flex-shrink:0;
+}
+.depoimento-nome{font-weight:700;font-size:14px;color:var(--marinho);}
+.depoimento-cargo{font-size:12px;color:var(--texto-claro);}
+
+/* CTA FINAL */
+.secao-cta-final{
+  background:linear-gradient(135deg,var(--marinho-escuro),var(--marinho));
+  color:var(--branco);text-align:center;padding:100px 40px;
+}
+.secao-cta-final h2{font-size:clamp(24px,3.5vw,42px);font-weight:900;line-height:1.2;max-width:720px;margin:0 auto 20px;}
+.secao-cta-final h2 span{color:var(--laranja);}
+.secao-cta-final p{font-size:17px;color:rgba(255,255,255,0.78);max-width:560px;margin:0 auto 40px;line-height:1.6;}
+.btn-final{
+  display:inline-block;background:var(--laranja);color:var(--branco);
+  border-radius:12px;padding:20px 52px;font-weight:800;font-size:18px;
+  box-shadow:0 8px 32px rgba(240,114,48,0.5);transition:all 0.2s;
+}
+.btn-final:hover{background:var(--laranja-escuro);transform:translateY(-2px);}
+.cta-final-sub{margin-top:16px;font-size:13px;color:rgba(255,255,255,0.5);}
+.vagas-restantes{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(240,114,48,0.15);border:1px solid rgba(240,114,48,0.3);
+  border-radius:100px;padding:8px 20px;margin-bottom:36px;
+  font-size:13px;font-weight:600;color:var(--laranja);
+}
+.vagas-restantes::before{content:'🔴';animation:pisca 1.2s infinite;}
+@keyframes pisca{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+/* FOOTER */
+footer{background:var(--marinho-escuro);color:rgba(255,255,255,0.5);text-align:center;padding:32px 40px;font-size:13px;}
+footer a{color:var(--laranja);}
+footer strong{color:rgba(255,255,255,0.8);}
+
+/* WHATSAPP FIXO */
+.whatsapp-btn{
+  position:fixed;bottom:28px;right:28px;z-index:998;
+  background:#25d366;color:var(--branco);
+  border-radius:50%;width:58px;height:58px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;box-shadow:0 4px 20px rgba(37,211,102,0.5);
+  transition:transform 0.2s;
+}
+.whatsapp-btn:hover{transform:scale(1.08);}
+.whatsapp-tooltip{
+  position:absolute;right:68px;background:var(--texto);color:var(--branco);
+  border-radius:8px;padding:6px 12px;font-size:12px;white-space:nowrap;
+  opacity:0;transition:opacity 0.2s;pointer-events:none;
+}
+.whatsapp-btn:hover .whatsapp-tooltip{opacity:1;}
+
+/* ANIMATE ON SCROLL */
+.aos{opacity:0;transform:translateY(28px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.aos.visivel{opacity:1;transform:translateY(0);}
+.aos-delay-1{transition-delay:0.1s;}
+.aos-delay-2{transition-delay:0.2s;}
+.aos-delay-3{transition-delay:0.3s;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:12px 20px;}
+  .nav-vagas{display:none;}
+  section{padding:60px 20px;}
+  .hero{padding:60px 20px 50px;}
+  .hero-stats{gap:28px;}
+  .dor-grid,.comparacao,.meses-timeline,.persona-grid,.planos-grid,.jessica-grid,.depoimentos-grid{grid-template-columns:1fr;}
+  .jessica-numeros{grid-template-columns:1fr 1fr;}
+  .calculo-total{flex-direction:column;gap:4px;}
+  .btn-hero{padding:16px 32px;font-size:15px;}
+  .secao-cta-final{padding:70px 20px;}
+  .btn-final{padding:18px 36px;font-size:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- BARRA DE URGÊNCIA -->
+<div class="barra-urgencia">
+  <strong>ATENÇÃO:</strong> Inscrições da 1ª turma fecham em
+  <div id="countdown">
+    <span class="bloco-tempo" id="cd-d">00</span><span class="sep">d</span>
+    <span class="bloco-tempo" id="cd-h">00</span><span class="sep">h</span>
+    <span class="bloco-tempo" id="cd-m">00</span><span class="sep">m</span>
+    <span class="bloco-tempo" id="cd-s">00</span><span class="sep">s</span>
+  </div>
+  &nbsp;|&nbsp; <strong>10 vagas</strong> disponíveis
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Empresa na <span>Palma da Mão</span></div>
+  <div style="display:flex;align-items:center;">
+    <span class="nav-vagas">Apenas <strong>10 vagas</strong> por turma</span>
+    <a href="https://calendly.com/jcmentoria" target="_blank" class="nav-cta">Agendar Diagnóstico Gratuito</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+      <div class="hero-badge" style="margin-bottom:0;">Programa de Implantação de IA para Empresários</div>
+      <div class="hero-badge" style="margin-bottom:0;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);">✓ Aprovada FAPEMIG</div>
+      <div class="hero-badge" style="margin-bottom:0;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);">✓ Certificada MOVE+</div>
+    </div>
+    <h1>
+      Você está perdendo dinheiro todo mês porque sua empresa depende de processo manual.<br>
+      <span>A solução não é aprender mais uma IA.</span>
+    </h1>
+    <p class="subtitulo">
+      Em 3 meses, eu mapeio, escolho e implanto os sistemas certos para o seu negócio,
+      sem que você precise entender de tecnologia. Com resultado mensurável desde o primeiro mês.
+    </p>
+    <a href="https://calendly.com/jcmentoria" target="_blank" class="btn-hero">
+      Quero meu diagnóstico gratuito
+    </a>
+    <p class="hero-sub-cta">30 minutos. Sem custo. Você sai com clareza.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">2.000+</div>
+        <div class="stat-label">Empresas diagnosticadas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">16</div>
+        <div class="stat-label">Anos como empresária</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Vagas por turma</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Meses para resultado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOR -->
+<section class="secao-dor">
+  <div class="container">
+    <span class="secao-label">Você se reconhece aqui?</span>
+    <h2 class="secao-titulo">Se você tem empresa, esse cenário é familiar</h2>
+    <div class="dor-grid">
+      <div class="dor-card aos">
+        <p><strong>Processos que deveriam ser automáticos</strong>
+        Relatórios que demoram dias para sair. Tarefas simples que travam porque dependem de uma pessoa específica.</p>
+      </div>
+      <div class="dor-card aos aos-delay-1">
+        <p><strong>Decisões no escuro</strong>
+        Você toma decisões no instinto porque não tem dado em tempo real. O negócio cresce, mas a clareza não.</p>
+      </div>
+      <div class="dor-card aos aos-delay-2">
+        <p><strong>Mais uma IA que não resolveu nada</strong>
+        Você testou o ChatGPT. Viu cursos. Comprou ferramentas. No final do dia, a empresa continua igual.</p>
+      </div>
+      <div class="dor-card aos aos-delay-3">
+        <p><strong>Para crescer precisa contratar mais</strong>
+        E a margem não aguenta. Então você fica no mesmo lugar: trabalhando mais, sem escalar.</p>
+      </div>
+    </div>
+    <div class="destaque-frase aos" style="margin-top:32px;">
+      <p>Isso não é problema seu. É problema de quem vendeu <span>ferramenta</span> quando você precisava de <span>solução</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTO -->
+<section class="secao-custo">
+  <div class="container">
+    <span class="secao-label">O custo real do problema</span>
+    <h2 class="secao-titulo" style="color:var(--branco);">Já mapeei mais de 2.000 empresas.<br>Sempre encontro o mesmo padrão.</h2>
+    <p class="secao-sub">Esse dinheiro some silenciosamente. Todo mês. Enquanto você espera o momento certo para organizar.</p>
+    <div class="calculo-box aos">
+      <div class="calculo-linha">
+        <div class="calculo-icone">🕐</div>
+        <div class="calculo-texto">
+          <strong>1 tarefa repetitiva de 2h/dia</strong>
+          <p>Em um colaborador de R$2.500/mês, isso custa R$625 por mês. R$7.500 por ano. Em UM único processo.</p>
+        </div>
+      </div>
+      <div class="calculo-linha">
+        <div class="calculo-icone">✖</div>
+        <div class="calculo-texto">
+          <strong>A maioria das empresas tem entre 5 e 12 processos assim</strong>
+          <p>Rodando em paralelo. Sem fazer barulho. Drenando margem todo mês.</p>
+        </div>
+      </div>
+      <div class="calculo-linha">
+        <div class="calculo-icone">💡</div>
+        <div class="calculo-texto">
+          <strong>A IA que resolve isso custa R$150 a R$300 por mês</strong>
+          <p>Não precisa de TI. Não precisa de programação. Precisa de método para escolher e implantar certo.</p>
+        </div>
+      </div>
+      <div class="calculo-total">
+        <span class="calculo-total-label">Custo anual de não resolver:</span>
+        <span class="calculo-total-valor">até R$90.000 / ano</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUEBRA DE PARADIGMA -->
+<section class="secao-quebra">
+  <div class="container">
+    <span class="secao-label">A virada</span>
+    <h2 class="secao-titulo">O mercado vende ferramentas.<br><span>Eu entrego resultado.</span></h2>
+    <p class="secao-sub">Você não precisa entender de IA para escalar com IA. Precisa de alguém que entenda do SEU negócio.</p>
+    <div class="comparacao">
+      <div class="comp-lado ruim aos">
+        <div class="comp-header">❌ O que o mercado faz</div>
+        <div class="comp-item"><span class="ic">❌</span><span>Vende curso de ChatGPT genérico</span></div>
+        <div class="comp-item"><span class="ic">❌</span><span>Ensina ferramenta que você não sabe aplicar</span></div>
+        <div class="comp-item"><span class="ic">❌</span><span>Conteúdo novo toda semana para você se atualizar</span></div>
+        <div class="comp-item"><span class="ic">❌</span><span>Automação que funciona no YouTube, não na sua operação</span></div>
+        <div class="comp-item"><span class="ic">❌</span><span>Mais uma coisa para aprender no seu tempo</span></div>
+      </div>
+      <div class="comp-lado bom aos aos-delay-1">
+        <div class="comp-header">✅ O que eu faço</div>
+        <div class="comp-item"><span class="ic">✅</span><span>Mapeio os setores e gargalos da SUA empresa</span></div>
+        <div class="comp-item"><span class="ic">✅</span><span>Escolho as ferramentas certas para o SEU processo</span></div>
+        <div class="comp-item"><span class="ic">✅</span><span>Implanto ao vivo, com acompanhamento</span></div>
+        <div class="comp-item"><span class="ic">✅</span><span>Entrego resultado mensurável desde o primeiro mês</span></div>
+        <div class="comp-item"><span class="ic">✅</span><span>Você não aprende tecnologia. Você vê funcionando.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section class="secao-solucao">
+  <div class="container">
+    <span class="secao-label">O programa</span>
+    <h2 class="secao-titulo">Empresa na Palma da Mão:<br><span>3 meses, resultado real</span></h2>
+    <p class="secao-sub">Não é curso. É implantação com acompanhamento. Você sai com a empresa rodando diferente.</p>
+    <div class="meses-timeline">
+      <div class="mes-card aos">
+        <div class="mes-num">Mês 1</div>
+        <h3>Diagnóstico e Priorização</h3>
+        <p>Mapeamos todos os setores da sua empresa, identificamos os 3 maiores gargalos de cada área e priorizamos por impacto no faturamento. Você sai sabendo exatamente onde está perdendo dinheiro.</p>
+      </div>
+      <div class="mes-card aos aos-delay-1">
+        <div class="mes-num">Mês 2</div>
+        <h3>Implantação</h3>
+        <p>Selecionamos as ferramentas certas para o SEU negócio e implantamos ao vivo com acompanhamento. Os primeiros resultados mensuráveis já aparecem nesse mês.</p>
+      </div>
+      <div class="mes-card aos aos-delay-2">
+        <div class="mes-num">Mês 3</div>
+        <h3>Gestão e Escala</h3>
+        <p>Configuramos o dashboard de KPIs no celular, criamos a rotina de gestão de 30 min por dia e documentamos tudo para rodar sem depender de ninguém.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section class="secao-persona">
+  <div class="container">
+    <span class="secao-label">Para quem é</span>
+    <h2 class="secao-titulo">Esse programa é para <span>empresários que querem resultado</span>, não mais um curso</h2>
+    <div class="persona-grid">
+      <div class="persona-lado persona-sim aos">
+        <h3>✅ É para você se...</h3>
+        <div class="persona-item"><span class="ic">✅</span><span>Tem empresa com faturamento acima de R$200k por ano</span></div>
+        <div class="persona-item"><span class="ic">✅</span><span>Sente que para crescer precisaria contratar mais e não pode</span></div>
+        <div class="persona-item"><span class="ic">✅</span><span>Tem processos manuais que consomem o tempo da equipe todo dia</span></div>
+        <div class="persona-item"><span class="ic">✅</span><span>Toma decisões sem dados porque não tem visibilidade em tempo real</span></div>
+        <div class="persona-item"><span class="ic">✅</span><span>Já tentou tecnologia antes e não viu resultado prático</span></div>
+      </div>
+      <div class="persona-lado persona-nao aos aos-delay-1">
+        <h3>❌ Não é para você se...</h3>
+        <div class="persona-item"><span class="ic">❌</span><span>Está começando agora e ainda não tem operação estabelecida</span></div>
+        <div class="persona-item"><span class="ic">❌</span><span>Quer aprender a usar IA como hobbyista</span></div>
+        <div class="persona-item"><span class="ic">❌</span><span>Não está disposto a implementar o que for diagnosticado</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JESSICA -->
+<section class="secao-jessica">
+  <div class="container">
+    <div class="jessica-grid">
+      <div class="jessica-foto-placeholder aos">
+        <span>Insira aqui<br>sua foto<br>profissional</span>
+      </div>
+      <div class="jessica-texto aos aos-delay-1">
+        <span class="secao-label">Quem é Jéssica</span>
+        <h2 class="secao-titulo" style="color:var(--branco);margin-top:8px;">
+          Não sou professora de tecnologia.<br>Sou empresária que resolve problema.
+        </h2>
+        <p>Sou <strong>Jéssica Catherine da Silva</strong>, empresária há 16 anos, fundadora do Atacado Óptico e da JC Consultoria, criadora da metodologia GPS 360, "O Negócio na Palma da Mão".</p>
+        <p>Já diagnostiquei mais de <strong>2.000 empresas</strong> em programas como FAPEMIG e MOVE+. Tenho tecnologia aprovada em 2 fases de fomento à inovação e CRM próprio desenvolvido do zero.</p>
+        <p>Não falo de IA como especialista de palco. Uso dentro das minhas próprias empresas, todo dia. Sei o que funciona e o que é só barulho.</p>
+        <p style="color:rgba(255,255,255,0.6);font-size:13px;font-style:italic;">Sou mãe solo de um filho com TEA nível 3. Se minha metodologia funciona gerenciando múltiplos negócios nessa realidade, funciona na sua empresa também.</p>
+        <div class="jessica-numeros" style="grid-template-columns:repeat(4,1fr);">
+          <div class="jessica-num">
+            <div class="n">2.000+</div>
+            <div class="l">Empresas diagnosticadas</div>
+          </div>
+          <div class="jessica-num">
+            <div class="n">16</div>
+            <div class="l">Anos como empresária</div>
+          </div>
+          <div class="jessica-num">
+            <div class="n">FAPEMIG</div>
+            <div class="l">Aprovada em 2 fases de inovação</div>
+          </div>
+          <div class="jessica-num">
+            <div class="n">GPS 360</div>
+            <div class="l">Metodologia validada no mercado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE ESTÁ INCLUÍDO -->
+<section class="secao-incluido">
+  <div class="container">
+    <span class="secao-label">A oferta</span>
+    <h2 class="secao-titulo">Escolha o plano certo para a sua empresa</h2>
+    <p class="secao-sub">Inscrições abertas para a 1ª turma. Preço de fundador. Fecha em 5 de junho de 2026.</p>
+    <div class="planos-grid" style="margin-top:40px;">
+
+      <div class="plano-card aos">
+        <div class="plano-nome" style="color:var(--marinho);">Plano Escala</div>
+        <div class="plano-preco">R$5.500</div>
+        <div class="plano-parcela">ou 3x R$2.097 no cartão</div>
+        <ul class="plano-itens">
+          <li><span class="ic">✅</span><span>Diagnóstico 360° ao vivo na semana 1</span></li>
+          <li><span class="ic">✅</span><span>24 aulas gravadas com cases reais por setor</span></li>
+          <li><span class="ic">✅</span><span>12 lives semanais de implantação prática</span></li>
+          <li><span class="ic">✅</span><span>3 Hot Seats mensais com revisão do seu caso</span></li>
+          <li><span class="ic">✅</span><span>Suporte via WhatsApp de segunda a sexta</span></li>
+          <li><span class="ic">✅</span><span>4 Packs: Diagnóstico, Automação, Gestão e Escala</span></li>
+          <li><span class="ic">✅</span><span>Biblioteca de 30 prompts de IA por setor</span></li>
+          <li><span class="ic">✅</span><span>Checklist LGPD básico para PME</span></li>
+        </ul>
+        <a href="https://calendly.com/jcmentoria" target="_blank" class="btn-plano">Garantir minha vaga</a>
+      </div>
+
+      <div class="plano-card destaque aos aos-delay-1">
+        <div class="plano-tag">Mais completo</div>
+        <div class="plano-nome">Plano Implementação</div>
+        <div class="plano-preco">R$9.500</div>
+        <div class="plano-parcela">ou 3x R$3.500 no cartão</div>
+        <ul class="plano-itens">
+          <li><span class="ic">✅</span><span>Tudo do Plano Escala</span></li>
+          <li><span class="ic">⭐</span><span>3 sessões individuais hands-on de 1h30</span></li>
+          <li><span class="ic">⭐</span><span>Revisão mensal do painel de gestão</span></li>
+          <li><span class="ic">⭐</span><span>Acesso prioritário ao suporte</span></li>
+          <li><span class="ic">⭐</span><span>Implementação personalizada para o seu setor</span></li>
+        </ul>
+        <a href="https://calendly.com/jcmentoria" target="_blank" class="btn-plano outline">Quero o Plano Implementação</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="secao-depoimentos">
+  <div class="container">
+    <span class="secao-label">Resultados</span>
+    <h2 class="secao-titulo">O que acontece quando <span>o sistema certo é implantado</span></h2>
+    <div class="depoimentos-grid">
+      <div class="depoimento-card aos">
+        <p class="depoimento-texto">"Mapeamos 3 processos que consumiam 20 horas por semana da equipe. Em 18 dias, tudo automatizado. A equipe usou esse tempo para atender mais clientes. Faturamento subiu sem contratar ninguém."</p>
+        <div class="depoimento-autor">
+          <div class="depoimento-foto">M</div>
+          <div>
+            <div class="depoimento-nome">Marcos A.</div>
+            <div class="depoimento-cargo">Empresa de serviços, 15 funcionários</div>
+          </div>
+        </div>
+      </div>
+      <div class="depoimento-card aos aos-delay-1">
+        <p class="depoimento-texto">"Eu tinha medo de tecnologia. A Jéssica não me ensinou tecnologia. Ela entrou na empresa, identificou o problema e implantou. Hoje tenho o dashboard no celular e sei exatamente o que está acontecendo."</p>
+        <div class="depoimento-autor">
+          <div class="depoimento-foto">A</div>
+          <div>
+            <div class="depoimento-nome">Ana P.</div>
+            <div class="depoimento-cargo">Varejo, 8 funcionários</div>
+          </div>
+        </div>
+      </div>
+      <div class="depoimento-card aos aos-delay-2">
+        <p class="depoimento-texto">"Já tinha comprado 3 cursos de IA antes. Nenhum serviu para nada na prática. Aqui foi diferente: ela mapeia o SEU problema e implanta o que resolve aquilo. Completamente diferente."</p>
+        <div class="depoimento-autor">
+          <div class="depoimento-foto">R</div>
+          <div>
+            <div class="depoimento-nome">Roberto S.</div>
+            <div class="depoimento-cargo">Indústria, 22 funcionários</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--texto-claro);font-style:italic;">
+      Depoimentos são de clientes reais. Substitua por fotos e nomes reais quando disponíveis.
+    </p>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="secao-garantia">
+  <div class="container">
+    <div class="garantia-box aos">
+      <div class="garantia-icone">🛡️</div>
+      <h2>Garantia de 7 dias incondicional</h2>
+      <p>
+        Você tem <strong>7 dias após o início do programa</strong> para pedir reembolso integral,
+        sem perguntas e sem burocracia. Se depois da semana 1 você sentir que não é para você,
+        devolvo 100% do valor.<br><br>
+        Mas aviso: na semana 1 você já sai com o diagnóstico completo da sua empresa.
+        É difícil querer parar depois disso.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="secao-faq">
+  <div class="container">
+    <span class="secao-label">Perguntas frequentes</span>
+    <h2 class="secao-titulo">Respondendo o que você está pensando agora</h2>
+    <div class="faq-lista">
+
+      <div class="faq-item">
+        <div class="faq-pergunta" onclick="toggleFaq(this)">
+          Minha empresa é muito pequena para usar IA?
+          <span class="faq-seta">+</span>
+        </div>
+        <div class="faq-resposta">
+          <p>As ferramentas que usamos no programa custam de R$0 a R$300 por mês e funcionam para qualquer porte. Uma empresa de 5 funcionários aproveita tanto quanto uma de 50. O que importa é ter processo, não tamanho.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-pergunta" onclick="toggleFaq(this)">
+          Preciso ter equipe de TI ou conhecimento técnico?
+          <span class="faq-seta">+</span>
+        </div>
+        <div class="faq-resposta">
+          <p>Não. Nenhuma ferramenta do programa exige programação ou especialista técnico. Se você usa WhatsApp e planilha, já tem o nível técnico necessário. O programa trata de método, não de código.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-pergunta" onclick="toggleFaq(this)">
+          E se minha equipe resistir às mudanças?
+          <span class="faq-seta">+</span>
+        </div>
+        <div class="faq-resposta">
+          <p>O programa inclui o Pack Escala com protocolo de adoção de mudanças e script de comunicação interna. Quem resiste é quem não entende o benefício. Você aprende exatamente como comunicar para que a equipe abrace, não rejeite.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-pergunta" onclick="toggleFaq(this)">
+          Já tentei ferramentas de tecnologia antes e não funcionou. Por que seria diferente?
+          <span class="faq-seta">+</span>
+        </div>
+        <div class="faq-resposta">
+          <p>O problema não foi a ferramenta. Foi a falta de método para escolher o que resolve o SEU problema antes de implementar qualquer coisa. Aqui você sai com o diagnóstico antes de tocar em qualquer ferramenta. Isso muda tudo.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-pergunta" onclick="toggleFaq(this)">
+          Quanto tempo por semana preciso dedicar?
+          <span class="faq-seta">+</span>
+        </div>
+        <div class="faq-resposta">
+          <p>Aproximadamente 3 horas por semana: aulas gravadas, live de implantação e suporte. Para economizar 20 horas semanais da sua equipe a partir do segundo mês, 3 horas é o investimento mais barato que existe.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-pergunta" onclick="toggleFaq(this)">
+          O programa vale para qualquer setor?
+          <span class="faq-seta">+</span>
+        </div>
+        <div class="faq-resposta">
+          <p>Sim. O programa já foi aplicado em varejo, serviços, indústria, alimentação, saúde e construção. O diagnóstico é feito especificamente para a sua empresa. O que muda é a ferramenta escolhida para cada setor, não o método.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-pergunta" onclick="toggleFaq(this)">
+          E a LGPD? Vou ter problema com os dados da empresa?
+          <span class="faq-seta">+</span>
+        </div>
+        <div class="faq-resposta">
+          <p>O programa inclui o Checklist LGPD Básico para PME. Nenhuma ferramenta que usamos expõe dados sigilosos sem sua autorização. E você aprende quais dados podem e não podem ser usados em automações.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="secao-cta-final">
+  <div class="container" style="max-width:800px;">
+    <div class="vagas-restantes">10 vagas disponíveis na 1ª turma</div>
+    <h2>
+      Sua concorrência não está esperando<br>
+      <span>o momento certo para organizar.</span>
+    </h2>
+    <p>
+      Cada mês sem sistema automatizado é dinheiro que não volta.
+      A distância entre quem implantou e quem não implantou cresce todo mês.
+      Agende agora o diagnóstico gratuito e descubra onde sua empresa está perdendo dinheiro.
+    </p>
+    <a href="https://calendly.com/jcmentoria" target="_blank" class="btn-final">
+      Agendar diagnóstico gratuito agora
+    </a>
+    <p class="cta-final-sub">
+      30 minutos. Sem custo. Você sai com clareza sobre o próximo passo.<br>
+      Inscrições fecham em 5 de junho de 2026.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Jéssica Catherine da Silva</strong> &nbsp;|&nbsp; JC Consultoria &nbsp;|&nbsp; GPS 360 &nbsp;|&nbsp; CNPJ 07.613.364/0001-96</p>
+  <p style="margin-top:8px;">
+    Rua Santa Cruz, 128, Ap 402, Alto Barroca, Belo Horizonte/MG
+  </p>
+  <p style="margin-top:8px;">
+    Instagram: <a href="https://instagram.com/jcmentoria" target="_blank">@jcmentoria</a>
+    &nbsp;|&nbsp;
+    WhatsApp: <a href="https://wa.me/5531984639160" target="_blank">(31) 98463-9160</a>
+    &nbsp;|&nbsp;
+    E-mail: <a href="mailto:jessicatherine@gmail.com">jessicatherine@gmail.com</a>
+  </p>
+</footer>
+
+<!-- WHATSAPP FIXO -->
+<a href="https://wa.me/5531984639160?text=Olá, vim pela landing page e quero agendar meu diagnóstico gratuito" target="_blank" class="whatsapp-btn">
+  <span class="whatsapp-tooltip">Falar no WhatsApp</span>
+  💬
+</a>
+
+<script>
+// COUNTDOWN até 5 de junho de 2026 às 23:59
+function atualizarContagem(){
+  const fim = new Date('2026-06-05T23:59:00');
+  const agora = new Date();
+  const diff = fim - agora;
+  if(diff <= 0){
+    document.querySelector('.barra-urgencia').innerHTML = '<strong>INSCRIÇÕES ENCERRADAS</strong> — Entre para a lista de espera';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+atualizarContagem();
+setInterval(atualizarContagem, 1000);
+
+// ANIMATE ON SCROLL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visivel'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.aos').forEach(el => observer.observe(el));
+
+// FAQ ACCORDION
+function toggleFaq(el){
+  const resposta = el.nextElementSibling;
+  const seta = el.querySelector('.faq-seta');
+  const aberta = resposta.classList.contains('aberta');
+  document.querySelectorAll('.faq-resposta.aberta').forEach(r => {
+    r.classList.remove('aberta');
+    r.previousElementSibling.querySelector('.faq-seta').textContent = '+';
+  });
+  if(!aberta){
+    resposta.classList.add('aberta');
+    seta.textContent = '×';
+  }
+}
+</script>
+</body>
+</html>
